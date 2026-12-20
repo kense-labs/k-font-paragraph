@@ -1,6 +1,6 @@
 # k-font-paragraph
 
-K1298 · 段落排版 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1298 · 段落排版 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 段落贪心折行排版引擎，按空格切分单词并在不超过最大列宽时合并到当前行，拒绝零列宽或超宽单词溢出。
 
@@ -11,7 +11,7 @@ K1298 · 段落排版 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import font_paragraph;`：
 
 ```sh
-k add kense-labs/k-font-paragraph --version "^0.1.0"
+k add kense-labs/k-font-paragraph --version "^0.1.1"
 k lock
 k audit
 ```
