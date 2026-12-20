@@ -1,7 +1,7 @@
 namespace font_paragraph;
 
 import std;
-import .internal.core;
+import .internal.font_paragraph_core;
 
 struct ParaResult {
     ok:            bool = false,
@@ -31,7 +31,7 @@ fn layout_text(text: const u8[:], max_cols: i64) -> ParaResult {
     while i < text.len {
         while i < text.len && text[i] == 32 { i += 1; }
         if i >= text.len { break; }
-        let w_len = core::next_word_len(text, i);
+        let w_len = font_paragraph_core::next_word_len(text, i);
         if w_len > max_cols {
             return ParaResult { ok: false, rc: 2, .. };
         }

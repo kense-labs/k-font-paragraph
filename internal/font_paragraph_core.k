@@ -1,4 +1,4 @@
-namespace core;
+namespace font_paragraph_core;
 
 fn next_word_len(s: const u8[:], pos: i64) -> i64 {
     var n: i64 = 0;
