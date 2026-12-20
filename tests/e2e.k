@@ -11,5 +11,11 @@ fn main() {
 
     let empty = font_paragraph::layout_text("", 10);
     assert(empty.ok && empty.lines == 0);
+    assert(font_paragraph::paragraph_diagnostic(0) == "ok");
+    assert(font_paragraph::paragraph_diagnostic(1) == "invalid_paragraph_width");
+    assert(font_paragraph::paragraph_diagnostic(2) == "word_exceeds_line_width");
+    assert(font_paragraph::paragraph_diagnostic(99) == "unknown_error");
+    let cov_r_1 = font_paragraph::layout_text("hi ok world", 0);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
