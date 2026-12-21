@@ -10,14 +10,14 @@ struct ParaResult {
     max_used_cols: i64  = 0,
 }
 
-fn paragraph_diagnostic(rc: i64) -> const u8[:] {
+inline fn paragraph_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_paragraph_width"; }
     if rc == 2 { return "word_exceeds_line_width"; }
     return "unknown_error";
 }
 
-fn layout_text(text: const u8[:], max_cols: i64) -> ParaResult {
+inline fn layout_text(text: const u8[:], max_cols: i64) -> ParaResult {
     if max_cols <= 0 {
         return ParaResult { ok: false, rc: 1, .. };
     }
@@ -29,7 +29,7 @@ fn layout_text(text: const u8[:], max_cols: i64) -> ParaResult {
     var peak_w: i64 = 0;
     var i:      i64 = 0;
     while i < text.len {
-        while i < text.len && text[i] == 32 { i += 1; }
+        while i >= 0 && i < text.len && text[i] == 32 { i += 1; }
         if i >= text.len { break; }
         let w_len = font_paragraph_core::next_word_len(text, i);
         if w_len > max_cols {

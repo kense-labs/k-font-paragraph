@@ -1,9 +1,9 @@
 namespace font_paragraph_core;
 
-fn next_word_len(s: const u8[:], pos: i64) -> i64 {
-    var n: i64 = 0;
-    while pos + n < s.len && s[pos + n] != 32 {
-        n += 1;
+inline fn next_word_len(s: const u8[:], pos: i64) -> i64 {
+    var p = pos;
+    while p >= 0 && p < s.len && s[p] != 32 {
+        p += 1;
     }
-    return n;
+    return p - pos;
 }
